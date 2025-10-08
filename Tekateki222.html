@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Urutkan Kata Bahasa Inggris</title>
+<style>
+  body {
+    background-color: #004d00; /* hijau tua */
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #000;
+  }
+  .container {
+    background-color: #90ee90; /* hijau muda */
+    max-width: 700px;
+    margin: auto;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  h2 {
+    text-align: center;
+  }
+  #word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .word {
+    background-color: #e0ffe0;
+    border: 2px solid #006600;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: grab;
+    user-select: none;
+    font-weight: bold;
+  }
+  .word.dragging {
+    opacity: 0.5;
+  }
+  #drop-area {
+    background-color: white; /* textarea putih */
+    border: 2px dashed #006600;
+    min-height: 100px;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  #feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+  #btn-submit {
+    background-color: #007700;
+    color: white;
+  }
+  #btn-reset {
+    background-color: #cc3300;
+    color: white;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <h2>Susunlah kata-kata Bahasa Inggris berikut dengan benar!</h2>
+    <div id="word-bank" aria-label="Daftar kata untuk disusun"></div>
+
+    <div id="drop-area" contenteditable="true" aria-label="Tempat untuk meletakkan kata-kata"></div>
+
+    <div id="feedback" role="alert" aria-live="polite"></div>
+
+    <button id="btn-submit">Hasil</button>
+    <button id="btn-reset">Reset</button>
+  </div>
+
+<script>
+  const correctSequence = ["I", "am", "going", "to", "the", "city", "kudus", "and", "jepara"];
+  const wordBankEl = document.getElementById('word-bank');
+  const dropArea = document.getElementById('drop-area');
+  const feedback = document.getElementById('feedback');
+  const btnSubmit = document.getElementById('btn-submit');
+  const btnReset = document.getElementById('btn-reset');
+
+  // Fungsi untuk mengacak array
+  function shuffle(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex != 0) {
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+      [array[currentIndex], array[randomIndex]] = [ar]()
